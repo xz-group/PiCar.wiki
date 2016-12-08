@@ -8,8 +8,12 @@ For our project, we used the 9DOF Sensor Stick IMU which utilizes the LSM9DS1 mo
 
 [Link to IMU product](https://www.sparkfun.com/products/13944)
 
+## I2C
+The IMU is connected to the Raspberry Pi via I2C by physically connecting to the 3.3V, Ground, SDA, and SCL pins. In order to enable your Raspberry Pi I2C, please follow this guide. [Adafruit Guide](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-4-gpio-setup/configuring-i2c)
+
 ## Software
-We utilized an existing API, the BerryIMU repository, and modified it for our specific IMU LSM9DS1 chip. The IMU object that we created can measure acceleration (x,y,z), angular rate (x,y,z), magnetic field (x,y,z), and temperature (Celsius). It imports a file that houses all of the data registers from the chip, called LSM9DS1.py. 
+We utilized an existing API, the BerryIMU repository, and modified it completely for our specific IMU LSM9DS1 chip. [Link to BerryIMU](https://github.com/mwilliams03/BerryIMU) 
+The IMU object that we created can measure acceleration (x,y,z), angular rate (x,y,z), magnetic field (x,y,z), and temperature (Celsius). It imports a file that houses all of the data registers from the chip, called LSM9DS1.py. 
 
 In our actual car system, we ended up only sampling for [**Maggie can you add more stuff here**]
 
