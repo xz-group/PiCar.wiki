@@ -13,7 +13,14 @@ The IMU is connected to the Raspberry Pi via I2C by physically connecting to the
 
 ## Software
 We utilized an existing API, the BerryIMU repository, and modified it completely for our specific IMU LSM9DS1 chip. [Link to BerryIMU](https://github.com/mwilliams03/BerryIMU) 
-The IMU object that we created can measure acceleration (x,y,z), angular rate (x,y,z), magnetic field (x,y,z), and temperature (Celsius). It imports a file that houses all of the data registers from the chip, called LSM9DS1.py. 
+
+The IMU object that we created can measure:
+- acceleration (x,y,z)
+- angular rate (x,y,z)
+- magnetic field (x,y,z)
+- temperature (Celsius)
+
+It imports a file that houses all of the data registers from the chip, called LSM9DS1.py. 
 
 In our actual car system, we ended up only sampling for [**Maggie can you add more stuff here**]
 
