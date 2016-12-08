@@ -7,7 +7,7 @@ The Raspberry PiCar project aims to design a miniature four-wheeled car powered 
 The PiCar repository contains all the software and hardware source files required to duplicate the car, including:
 - Chassis 3D printer CAD sources
 - Raspberry Pi B+ breakout PCB to connect peripherals and draw power from LiPo battery
-    - Source code of the following software modules capable of:
+- Source code of the following software modules capable of:
     - Acquire wheel angle data from two quadrature encoders.
     - Acquire acceleration, angular velocity, and compass data from an I²C LSM9DS1 IMU.
     - Acquire video data from a Raspberry Pi NoIR camera.
