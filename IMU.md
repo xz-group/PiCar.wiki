@@ -4,6 +4,8 @@ An inertial measurement unit (IMU) is an electronic device that measures and rep
 ## Hardware 
 For our project, we used the 9DOF Sensor Stick IMU which utilizes the LSM9DS1 motion-sensing chip and houses a 3-axis accelerometer, 3-axis gyroscope, 3-axis magnetometer, and temperature reader. We have provided a datasheet for the LSM9DS1 in our repository as well as an object class for the IMU that is used in our car system.
 ![](https://cdn.sparkfun.com//assets/parts/1/1/6/3/3/13944-01.jpg)
+
+
 [Link to IMU product](https://www.sparkfun.com/products/13944)
 
 ## Software
