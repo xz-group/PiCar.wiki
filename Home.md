@@ -3,7 +3,7 @@ Welcome to the PiCar wiki!
 # What is the PiCar? 
 The Raspberry PiCar project aims to design a miniature four-wheeled car powered by a Raspberry Pi B+ board. This project idea originated from a Kickstarter project called the Formula Pi. [Link to Kickstarter](https://www.google.com/webhp?sourceid=chrome-instant&ion=1&espv=2&ie=UTF-8#q=raspberry%20pi%20car%20kickstarter)
 
-# What's it made from?
+# How do I make one?
 The PiCar repository contains all the software and hardware source files required to duplicate the car, including:
 - Chassis 3D printer CAD sources
 - Raspberry Pi B+ breakout PCB to connect peripherals and draw power from LiPo battery
