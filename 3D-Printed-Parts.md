@@ -1,6 +1,4 @@
-# MECHANICAL  
-
-## 3D Printed Parts
+## General Information
 
 Each 3D printed part was designed through a cloud based CAD platform called OnShape. It is free to use and can be accessed simply by creaing a free account at www.onshape.com (use a .edu email to unlock the premium account for free). Since it is cloud based, it is very useful if there are multiple people that work on parts together. It is virtually a google doc, but for 3D design. I have included uneditable .stl files that can be used to print the designs. If you would like to be able to edit the model, send me an e-mail at wluer@wustl.edu and I can share the model with you on OnShape. Once this happens, you can export the file and edit it in a CAD software of your choice.
 
