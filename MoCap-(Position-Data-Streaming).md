@@ -43,6 +43,18 @@ When running a data stream, ensure that:
 
 ## Extraction client (C++, NatNetSDK)
 
-The C++ extraction client makes use of the company-provided NatNet API to read in MoCap frames from Motive (whose cameras run with Windows drivers). You can find the application within the Visual Studio project under "PiCar\ Program/MoCap/Motive/Samples/MotiveClient2/MotiveClient2.cpp". Note the includes and DLLs in the base directory, as they are needed to compile and run the program.
+The C++ extraction client makes use of the company-provided NatNet API to read in MoCap frames from Motive, whose cameras run with Windows drivers. You can find the application within the Visual Studio project under "PiCar\ Program/MoCap/Motive/Samples/MotiveClient2/MotiveClient2.cpp". Note the includes and DLLs in the Motive base directory, as they are needed to compile and run the program.
 
+Concretely, the extraction client performs the following functions:
+* Declares, instantiates a NatNetClient object that handles the connection to the Motive streaming server. Callback functions for interpreting packet data are appended to this object.
+* Sets up an 'export server' using [Microsoft Winsock](https://msdn.microsoft.com/en-us/library/windows/desktop/ms738545(v=vs.85).aspx). Application waits until the server distribution program (discussed later) connects via localhost. **
+* Receives Motive's FrameOfMocapData structs contained within UDP packets, and extracts relevant data (xyz coordinates, quaternions) for rigid bodies only. This data is then stored in a smaller, custom payload struct. **
+* When payload struct is filled (37 bytes) with position and timestamp, Winsock 'send' function is called to immediately pass payload into server distribution program. **
+* Actively listens for user-supplied keyboard interrupts (e.g. quit).
 
+This program was based upon the SampleClient program contained within the [NatNet API download](http://optitrack.com/downloads/developer-tools.html#natnet-sdk). The bullet points ending in '**' denote significant modifications made to the original sample. Consult the [API guide](https://optitrack.com/public/documents/natnet-api-user-guide-2.10.0.pdf) for details on custom objects and callbacks, but note that both of the above URLs pertain to a more recent version of NatNet SDK.
+
+### Future Work
+**Handling multiple Pi Cars**
+
+ 
