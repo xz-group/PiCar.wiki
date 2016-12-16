@@ -4,6 +4,20 @@ Motion capture system set up in Humberto Gonzalez's dynamics lab -- consists of 
 
 In this Pi Car project, Motive is used to obtain position measurements of the car at any given time in the lab. Frames of data are then streamed to a distributive server program (running on the same PC), which broadcasts the data to any listening Raspberry Pis. This is a central (MoCap PC) -> peripheral (Pi) setup performed over a WiFi connection.
 
+# Tools and languages used
+**PC-side**:
+* Windows 7 Professional OS
+* Motive 1.6
+* NatNet SDK 2.8.0
+* Microsoft Visual Studio 2010 (C++10)
+
+**Raspberry Pi**:
+* Raspbian Jessie OS
+
+**Both**:
+* Python 2.7.11 (or 2.7.12)
+* Twisted-Python 16.6
+
 # How it works
 ## Motive
 The cameras are linked to a desktop PC in the lab, running on Windows 7 Professional. To run the actual [software application](http://optitrack.com/software/) that interfaces with the cameras, a valid Optitrack USB hardware key must be plugged in prior to opening.
@@ -24,5 +38,11 @@ When running a data stream, ensure that:
 
 **(2) You have defined at least one rigid body in Motive**, as that is what the extraction program selectively filters for.
 
+### Future Work
+
+
 ## Extraction client (C++, NatNetSDK)
+
+The C++ extraction client makes use of the company-provided NatNet API to read in MoCap frames from Motive (whose cameras run with Windows drivers). You can find the application within the Visual Studio project under "PiCar\ Program/MoCap/Motive/Samples/MotiveClient2/MotiveClient2.cpp". Note the includes and DLLs in the base directory, as they are needed to compile and run the program.
+
 
