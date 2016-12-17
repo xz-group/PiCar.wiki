@@ -49,12 +49,38 @@ Concretely, the extraction client performs the following functions:
 * Declares, instantiates a NatNetClient object that handles the connection to the Motive streaming server. Callback functions for interpreting packet data are appended to this object.
 * Sets up an 'export server' using [Microsoft Winsock](https://msdn.microsoft.com/en-us/library/windows/desktop/ms738545(v=vs.85).aspx). Application waits until the server distribution program (discussed later) connects via localhost. **
 * Receives Motive's FrameOfMocapData structs contained within UDP packets, and extracts relevant data (xyz coordinates, quaternions) for rigid bodies only. This data is then stored in a smaller, custom payload struct. **
-* When payload struct is filled (37 bytes) with position and timestamp, Winsock 'send' function is called to immediately pass payload into server distribution program. **
+* When payload struct is filled (37 bytes) with position and timestamp, Winsock 'send' function is called to immediately pass payload into server distribution program. The message is sent as a [netstring](https://cr.yp.to/proto/netstrings.txt).**
 * Actively listens for user-supplied keyboard interrupts (e.g. quit).
 
 This program was based upon the SampleClient program contained within the [NatNet API download](http://optitrack.com/downloads/developer-tools.html#natnet-sdk). The bullet points ending in '**' denote significant modifications made to the original sample. Consult the [API guide](https://optitrack.com/public/documents/natnet-api-user-guide-2.10.0.pdf) for details on custom objects and callbacks, but note that both of the above URLs pertain to a more recent version of NatNet SDK.
 
 ### Future Work
 **Handling multiple Pi Cars**
+
+Over the course of fall 2016,  we had access to at most one Pi Car prototype, so the C++ extraction app was not designed for multiple cars. To modify it accordingly, there are several steps you can take:
+
+1. When reading in the FrameOfMocapData struct, assign an ID tag to each unique rigid body. Provided that each PiCar has its own LED matrix identifier, you can establish a naming convention from Motive when defining each rigid body in the 3D lab space.
+
+2. In the 'payload_t' struct definition, add an additional field for the ID tag.
+
+3. In the 'message_t' wrapper struct definition, allow for multiple rigid body payloads to be added.
+
+4. In the 'DataHandler' callback function, append separate rigid body payloads to a message_t struct. (Preferably, we want to avoid calling 'send' multiple times per frame -- generating excessive TCP traffic)
+
+## Server Distribution Program (Twisted-Python)
+Named as 'twisted_server7.py', within the MoCap_PC folder.
+
+The Twisted Server program receives all packet frames from the Motive side and passes them off to a client program running on the Raspberry Pi. Its main purpose is to serve as an intermediary for the sake of both compatibility and efficiency. The [Twisted framework](https://twistedmatrix.com/trac/) is a event-based networking API that can asynchronously process multiple connections and their respective data flows.
+
+Its functionality in this project is as follows:
+* Connect to the 'export server' via a local area TCP connection.
+* Upon reception of the message_t payload, a custom-defined InputProtocol reads in the netstring, and unpacks the individual bytes as a quality check.
+* Listen for any TCP connections via WiFi with its OutputProtocol classes.
+* With at least one server-client connection, and with a message_t payload unpacked, sends payload directly to the Raspberry Pi client(s) in tuple form.
+* (Optional) Writes positions received and time interval benchmarks to output files.
+
+### Future Work
+**Handling multiple Pi Cars**
+* Like above, the Twisted Server will have to adjust the format of its messages received and sent for unique identifiers attributed to each Pi Car.
 
  
