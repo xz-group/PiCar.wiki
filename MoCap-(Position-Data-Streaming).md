@@ -86,8 +86,17 @@ Its functionality in this project is as follows:
 * In the 'connectionMade' callback function for the OutputProtocol, some initial messages should be exchanged between the program and the Raspberry Pi to help establish an ID for that particular car. How this is handled is up to suggestion. e.g. predetermining a name/ID for a car based on its LED matrix configuration, in both the Motive software and the Raspberry Pi client.
 * In addition, changing the OutputProtocolFactory's client list into a dictionary, in order to accommodate mappings from client -> ID and other connection-specific information.
 
+**Data Formatting**
+
+* Currently, the payload passed over to the Raspberry Pi client is done so with the LineReceiver protocol class. This sends each frame as a string, which may introduce some overhead when converting for actual application usage. Using netstrings or some other protocol for direct byte interpretation may be faster.
+
 ## Client program (Twisted-Python, Raspberry Pi)
 
+'twisted_client.py' within the PiCar Program directory. Note that this program is not to be used in the full implementation, because it has been incorporated into the aggregate scheduler program (discussed in a separate page). twisted_client.py should be used when solely testing the MoCap PC -> Raspberry Pi connection and data handling.
+
+Functionality:
+* Connect to a listening Twisted Server program on the MoCap PC side.
+* Receive position frames, and convert them from strings into 
 
 
  
