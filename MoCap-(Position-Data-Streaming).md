@@ -81,6 +81,13 @@ Its functionality in this project is as follows:
 
 ### Future Work
 **Handling multiple Pi Cars**
+
 * Like above, the Twisted Server will have to adjust the format of its messages received and sent for unique identifiers attributed to each Pi Car.
+* In the 'connectionMade' callback function for the OutputProtocol, some initial messages should be exchanged between the program and the Raspberry Pi to help establish an ID for that particular car. How this is handled is up to suggestion. e.g. predetermining a name/ID for a car based on its LED matrix configuration, in both the Motive software and the Raspberry Pi client.
+* In addition, changing the OutputProtocolFactory's client list into a dictionary, in order to accommodate mappings from client -> ID and other connection-specific information.
+
+## Client program (Twisted-Python, Raspberry Pi)
+
+
 
  
