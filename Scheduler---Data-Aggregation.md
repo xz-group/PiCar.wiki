@@ -1,16 +1,30 @@
-# What is the scheduler?
-The Twisted Scheduler is a program that compiles data from different sources: encoders, IMU, and MoCap. It aggregates the data at a frequency of 50HZ (samples every 20 ms), but can be changed depending on user preference. Overall, this scheduler was created in order to give the end-user access to the data inputs in a reliable and consistent manner. The data payload is updated at this given frequency, and can be supplied to other external programs or applications. 
+# How it works
+The scheduler is a Python-based program that collects data from the encoders, IMU, and MoCap PC. It samples the Pi Car's position, velocity, acceleration and gyroscopic angle at 50Hz, or every ~20ms, with the purpose of supplying these metrics to an external application (e.g. controller program, GUI) at a reliable rate.
 
 # Main Programs
 There are two scheduler programs we created, main-sensors.py and main-all.py.
 ## main-sensors.py
-- samples the sensors and not the MoCap system
+- samples just the encoders and IMU
+
+This program schedules separate [LoopingCalls](http://twistedmatrix.com/documents/current/api/twisted.internet.task.LoopingCall.html) for each sensor to sample from, and runs the passed-in function every 20ms.
+
+As a form of benchmarking, we record the epoch times upon entering and exiting each LoopingCall, and output the results to a file.
+
 ## main-all.py
 - samples the sensors and the MoCap system
-- pushes most recent payload to an external web server to show data in a basic form
 
-# Web Server Example
-main-all.py opens a web socket, to which it outputs the most recent position, acceleration, and velocity in HTML. To view while running, open a browser tab on any device and enter <Raspbery Pi's wlan IP>:<web socket port>
+This program incorporates the contents of twisted_client.py (discussed in the MoCap section), and uses LoopingCalls as described in main-sensors.py.
+
+In addition, as an example application, a web socket is opened on the Raspberry Pi's IP address, through which  the program renders the most recent Pi Car metrics in HTML. To view this page while the program is running, open up a browser tab on any device and enter [RaspPi wlan IP]:[web socket port].
 
 # Why Twisted?
-In order to get reliable and consistent data, in which data pipelines are non-blocking, we opted to use Twisted instead of only Python. We use Twisted's LoopingCall function to simulate an almost multi-processing scenario. The sampling calls coupled with Twisted asynchronous nature allows us to sample data reliably and consistently. If one pipeline is blocking, Twisted will move on to sample the other components within the given time period instead of waiting on one component. 
+We opted to use the Twisted Python framework for its asynchronous processing capabilities. It is able to handle multiple connections and their respective data flows by way of abstracting them into object classes. Further, so long as the user's callback functions are non-blocking, then the Twisted reactor loop pattern can freely switch between tasks to reduce execution time.
+
+# Future Work
+* Handle multiple Pi Cars; see corresponding sections of the MoCap wiki page for details
+* In tandem, consider using Twisted's [ProcessProtocol module](https://twistedmatrix.com/documents/current/api/twisted.internet.protocol.ProcessProtocol.html) or Python's [multiprocessing library](https://docs.python.org/2/library/multiprocessing.html) to handle each connection's data flow in its own process; the main challenge associated with this implementation is synchronization between the different processes
+* Improve the UI of the hosted web page
+
+# Credits
+* Code written by [Jeffrey Gu](https://github.com/jguc17) and [Kristen Koyanagi](https://github.com/kristenkoyanagi)
+* Wiki page written by [Kristen Koyanagi](https://github.com/kristenkoyanagi), edited by [Jeffrey Gu](https://github.com/jguc17)
