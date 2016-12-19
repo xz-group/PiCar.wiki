@@ -96,7 +96,18 @@ Its functionality in this project is as follows:
 
 Functionality:
 * Connect to a listening Twisted Server program on the MoCap PC side.
-* Receive position frames, and convert them from strings into 
+* Receive position frames, and convert them from strings into tuples
+* Replaces 'buffered' frame with most recently arrived one
+* Using Twisted's LoopingCall, samples from the buffer every 20ms (can be adjusted)
+* Output results to file, with time intervals between frames
 
+## How to run
+1. On the MoCap PC, plug in the USB hardware key and start up Motive
 
- 
+2. Once the cameras are online, identify the Pi Car(s) within the software as a rigid body
+
+3. In the data streaming pane in Motive, check off 'Enable data streaming', ensuring that the multicast IP address matches up with the C++ Extraction client
+
+4. Open up two Command Prompts. Use one to run the MotiveClient2.exe program, and the other to run twisted_server7.py
+
+5. Once data is passing through the server distribution program, open and run twisted_client.py on the Raspberry Pi
