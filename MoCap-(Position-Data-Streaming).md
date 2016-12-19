@@ -111,3 +111,7 @@ Functionality:
 4. Open up two Command Prompts. Use one to run the MotiveClient2.exe program, and the other to run twisted_server7.py
 
 5. Once data is passing through the server distribution program, open and run twisted_client.py on the Raspberry Pi
+
+## Credits
+C++ extraction application built off sample from Optitrack's [NatNet SDK](http://optitrack.com/downloads/developer-tools.html#natnet-sdk)
+Code, wiki page written by [Jeffrey Gu](https://github.com/jguc17)
