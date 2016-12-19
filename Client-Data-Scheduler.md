@@ -2,15 +2,15 @@
 The scheduler is a Python-based program that collects data from the encoders, IMU, and MoCap PC. It samples the Pi Car's position, velocity, acceleration and gyroscopic angle at 50Hz, or every ~20ms, with the purpose of supplying these metrics to an external application (e.g. controller program, GUI) at a reliable rate.
 
 # Main Programs
-There are two scheduler programs we created, main-sensors.py and main-all.py.
-## main-sensors.py
+There are two scheduler programs we created, main_sensors.py and main_all.py.
+## main_sensors.py
 - samples just the encoders and IMU
 
 This program schedules separate [LoopingCalls](http://twistedmatrix.com/documents/current/api/twisted.internet.task.LoopingCall.html) for each sensor to sample from, and runs the passed-in function every 20ms.
 
 As a form of benchmarking, we record the epoch times upon entering and exiting each LoopingCall, and output the results to a file.
 
-## main-all.py
+## main_all.py
 - samples the sensors and the MoCap system
 
 This program incorporates the contents of twisted_client.py (discussed in the MoCap section), and uses LoopingCalls as described in main-sensors.py.
@@ -23,8 +23,9 @@ We opted to use the Twisted Python framework for its asynchronous processing cap
 # Future Work
 * Handle multiple Pi Cars; see corresponding sections of the MoCap wiki page for details
 * In tandem, consider using Twisted's [ProcessProtocol module](https://twistedmatrix.com/documents/current/api/twisted.internet.protocol.ProcessProtocol.html) or Python's [multiprocessing library](https://docs.python.org/2/library/multiprocessing.html) to handle each connection's data flow in its own process; the main challenge associated with this implementation is synchronization between the different processes
-* Improve the UI of the hosted web page
+* (Optional) In main_all.py, modify the SocketClientProtocol and SocketClientProtocolFactory classes such that message requests can be sent to the Twisted Server on the PC-side. This can be used for customizing payloads sent over from MoCap.
+* (Optional) Improve the UI of the hosted web page
 
 # Credits
 * Code written by [Jeffrey Gu](https://github.com/jguc17) and [Kristen Koyanagi](https://github.com/kristenkoyanagi)
-* Wiki page written by [Kristen Koyanagi](https://github.com/kristenkoyanagi), edited by [Jeffrey Gu](https://github.com/jguc17)
+* Wiki page written by [Kristen Koyanagi](https://github.com/kristenkoyanagi), revised by [Jeffrey Gu](https://github.com/jguc17)
