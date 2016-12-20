@@ -20,8 +20,21 @@ In addition, as an example application, a web socket is opened on the Raspberry 
 # Why Twisted?
 We opted to use the Twisted Python framework for its asynchronous processing capabilities. It is able to handle multiple connections and their respective data flows by way of abstracting them into object classes. Further, so long as the user's callback functions are non-blocking, then the Twisted reactor loop pattern can freely switch between tasks to reduce execution time.
 
+# How to run
+1. On the MoCap PC, plug in the USB hardware key and start up Motive
+
+2. Once the cameras are online, identify the Pi Car(s) within the software as a rigid body
+
+3. In the data streaming pane in Motive, check off 'Enable data streaming', ensuring that the multicast IP address matches up with the C++ Extraction client
+
+4. Open up two Command Prompts. Use one to run the MotiveClient2.exe program (see 'Position Tracking' for compile-build instructions), and the other to run twisted_server7.py
+
+5. Once data is passing through the server distribution program, open and run main_all.py on the Raspberry Pi
+
+6. If you wish to view the web page hosted on the Pi, first find its wlan IP address by typing 'ip addr show' in a separate Terminal process. Then, in a browser on the Pi or any other device in the network, enter [RPi IP address]:8881, where 8881 is the port number we used in main_all.py (changeable).
+
 # Future Work
-* Handle multiple Pi Cars; see corresponding sections of the MoCap wiki page for details
+* Handle multiple Pi Cars; see corresponding sections of the 'Position Tracking' wiki page for details
 * In tandem, consider using Twisted's [ProcessProtocol module](https://twistedmatrix.com/documents/current/api/twisted.internet.protocol.ProcessProtocol.html) or Python's [multiprocessing library](https://docs.python.org/2/library/multiprocessing.html) to handle each connection's data flow in its own process; the main challenge associated with this implementation is synchronization between the different processes
 * (Optional) In main_all.py, modify the SocketClientProtocol and SocketClientProtocolFactory classes such that message requests can be sent to the Twisted Server on the PC-side. This can be used for customizing payloads sent over from MoCap.
 * (Optional) Improve the UI of the hosted web page
