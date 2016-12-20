@@ -53,7 +53,7 @@ Then ensure that the NatNet library is linked to your C++ project, which can be 
 
 Should you wish to use the x64 version, please refer to the x64 subfolder within the 'lib' directory. Other extensive options for setting up this application can be found in the 'NatNetUsersGuide.pdf', located in 'MoCap_PC/Motive'.
 
-With default settings, any successfully built executables will be placed in the /bin folder of the same file directory. Should this not be the case, or should you wish to change this, again look into the project's Configuration Properties, within the 'Output Directory' field of the General settings.
+To compile and build the program, use "Build > Build Solution" or right click on the MotiveClient2 project to do the same thing. With default settings, any successfully built executables will be placed in the /bin folder of the same file directory. Should this not be the case, or should you wish to change this, again look into the project's Configuration Properties, within the 'Output Directory' field of the General settings.
 
 ### Program description
 Concretely, the extraction client performs the following functions:
