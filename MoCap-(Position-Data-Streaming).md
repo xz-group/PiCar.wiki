@@ -39,12 +39,24 @@ When running a data stream, ensure that:
 **(2) You have defined at least one rigid body in Motive**, as that is what the extraction program selectively filters for.
 
 ### Future Work
-
+* With future Pi Cars featuring distinctive LED matrices, the next step is to define a standard method of identifying, naming, and configuring each car within the software.
 
 ## Extraction client (C++, NatNetSDK)
 
 The C++ extraction client makes use of the company-provided NatNet API to read in MoCap frames from Motive, whose cameras run with Windows drivers. You can find the application within the Visual Studio project under "PiCar\ Program/MoCap/Motive/Samples/MotiveClient2/MotiveClient2.cpp". Note the includes and DLLs in the Motive base directory, as they are needed to compile and run the program.
 
+### Opening the application
+To begin, open 'SampleClient.vcxproj' with Visual Studio; this will load the C++ file and external dependencies into the project view.
+
+Then ensure that the NatNet library is linked to your C++ project, which can be done statically or dynamically. In our case, we chose to use 'NatNetLibStatic.lib' (x32 version), located in "MoCap_PC/Motive/lib".
+* Within Visual Studio's Solution Explorer pane, right click on the 'MotiveClient2' project directory and select 'Properties'.
+* Under Configuration Properties > Linker > Input, add 'NatNetLibStatic.lib' as a value within the 'Additional Dependencies' field.
+
+Should you wish to use the x64 version, please refer to the x64 subfolder within the 'lib' directory. Other extensive options for setting up this application can be found in the 'NatNetUsersGuide.pdf', located in 'MoCap_PC/Motive'.
+
+With default settings, any successfully built executables will be placed in the /bin folder of the same file directory. Should this not be the case, or should you wish to change this, again look into the project's Configuration Properties, within the 'Output Directory' field of the General settings.
+
+### Program description
 Concretely, the extraction client performs the following functions:
 * Declares, instantiates a NatNetClient object that handles the connection to the Motive streaming server. Callback functions for interpreting packet data are appended to this object.
 * Sets up an 'export server' using [Microsoft Winsock](https://msdn.microsoft.com/en-us/library/windows/desktop/ms738545(v=vs.85).aspx). Application waits until the server distribution program (discussed later) connects via localhost. **
@@ -52,7 +64,7 @@ Concretely, the extraction client performs the following functions:
 * When payload struct is filled (37 bytes) with position and timestamp, Winsock 'send' function is called to immediately pass payload into server distribution program. The message is sent as a [netstring](https://cr.yp.to/proto/netstrings.txt).**
 * Actively listens for user-supplied keyboard interrupts (e.g. quit).
 
-This program was based upon the SampleClient program contained within the [NatNet API download](http://optitrack.com/downloads/developer-tools.html#natnet-sdk). The bullet points ending in '**' denote significant modifications made to the original sample. Consult the [API guide](https://optitrack.com/public/documents/natnet-api-user-guide-2.10.0.pdf) for details on custom objects and callbacks, but note that both of the above URLs pertain to a more recent version of NatNet SDK.
+This program was based upon the SampleClient program contained within the [NatNet API download](http://optitrack.com/downloads/developer-tools.html#natnet-sdk) (note that the only available online version is 2.10, whereas we used 2.8 in our implementation). The bullet points ending in '**' denote significant modifications made to the original sample. Consult the API PDF within the Motive directory for details on custom objects and callbacks.
 
 ### Future Work
 **Handling multiple Pi Cars**
