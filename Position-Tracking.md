@@ -29,8 +29,7 @@ Please refer to the [Optitrack documentation wiki](http://wiki.optitrack.com/ind
 * [Rigid body tracking](http://wiki.optitrack.com/index.php?title=Rigid_Body_Tracking): for appending infrared markers to the Pi Car and tracking them as one, cohesive 'rigid body'
 * [Data streaming](http://wiki.optitrack.com/index.php?title=Data_Streaming): for enabling position frame streaming on the Motive server
 
-Note that you do not have to start 'recording' at any point in running Motive. Instead, by enabling Optitrack Engine data streaming (under View > Data Streaming), UDP packets containing MoCap frames are automatically sent over a multicast connection. 
-![data streaming pane](http://wiki.optitrack.com/index.php?title=File:Stream_StreamingPane.png)
+Note that you do not have to start 'recording' at any point in running Motive. Instead, by enabling Optitrack Engine data streaming (under View > Data Streaming), UDP packets containing MoCap frames are automatically sent over a multicast connection.
 
 When running a data stream, ensure that:
 
