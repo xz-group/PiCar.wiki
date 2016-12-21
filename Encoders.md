@@ -1,7 +1,7 @@
 
 ##Hardware
 Our PiCar uses two quadrature encoders to calculate position and velocity. It uses the 400P/R Rotary Encoder 6mm Incremental Optical Shaft Working Measurement 5-24V US.
-Features:
+**Features:**
 - 400 pulses per revolution (Single-phase 400 pulses /R,Two phase 4 frequency doubling to 1600 pulses)
 - Power source: DC5-24V
 - Output: AB 2phase output rectangular orthogonal pulse circuit, the output for the NPN open collecter output type
