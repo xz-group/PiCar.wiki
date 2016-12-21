@@ -1,15 +1,16 @@
 # What is an IMU?
-An inertial measurement unit (IMU) is an electronic device that measures and reports an object's specific force (G), angular rate, and magnetic field surrounding the object, using a combination of accelerometers, gyroscopes, and magnetometers.
+An inertial measurement unit (IMU) is an electronic device that measures and reports an object's specific force (G), angular rate, and magnetic field surrounding the object, using a combination of accelerometers, gyroscopes, and magnetometers. For our project, we used the 9DOF Sensor Stick IMU which utilizes the LSM9DS1 motion-sensing chip and houses a 3-axis accelerometer, 3-axis gyroscope, 3-axis magnetometer, and temperature reader. We have provided a datasheet for the LSM9DS1 in our repository as well as an object class for the IMU that is used in our car system.
 
 ## Hardware 
-For our project, we used the 9DOF Sensor Stick IMU which utilizes the LSM9DS1 motion-sensing chip and houses a 3-axis accelerometer, 3-axis gyroscope, 3-axis magnetometer, and temperature reader. We have provided a datasheet for the LSM9DS1 in our repository as well as an object class for the IMU that is used in our car system.
+Users need to solder four male headers or four wires to the sensor stick, and the other end of the wires are connected to the Raspberry Pi via I2C by physically connecting to the 3.3V, Ground, SDA, and SCL pins.
+
+To enable to IMU, please follow this guide. [Adafruit Guide](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-4-gpio-setup/configuring-i2c)
+
 ![](https://cdn.sparkfun.com//assets/parts/1/1/6/3/3/13944-01.jpg)
 
 
 [Link to IMU product](https://www.sparkfun.com/products/13944)
 
-## I2C
-The IMU is connected to the Raspberry Pi via I2C by physically connecting to the 3.3V, Ground, SDA, and SCL pins. In order to enable your Raspberry Pi I2C, please follow this guide. [Adafruit Guide](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-4-gpio-setup/configuring-i2c)
 
 ## Software
 We utilized an existing API, the BerryIMU repository, and modified it completely for our specific IMU LSM9DS1 chip. [Link to BerryIMU](https://github.com/mwilliams03/BerryIMU) 
@@ -21,9 +22,11 @@ The IMU object that we created can measure:
 - temperature (Celsius)
 
 It imports a file that houses all of the data registers from the chip, called LSM9DS1.py. 
-We included separate python codes to read accelerometer, gyroscope, magnetometer, and thermometer, and users may change the sensor's modes as needed. For more information, please check [imu modes](https://github.com/hgonzale/PiCar/blob/master/docs/imu/imu%20modes) and [imu datasheet](https://github.com/hgonzale/PiCar/blob/master/docs/datasheets/LSM9DS1_Datasheet.pdf).
+We also included separate python code to read accelerometer, gyroscope, magnetometer, and thermometer, and users may change the sensor's modes as needed. For more information, please check [imu modes](https://github.com/hgonzale/PiCar/blob/master/docs/imu/imu%20modes) and [imu datasheet](https://github.com/hgonzale/PiCar/blob/master/docs/datasheets/LSM9DS1_Datasheet.pdf).
 
-In our actual car system, we ended up only sampling for acceleration in y axis, yaw rate, and temperature. Using the raw data, we did some simple calculation such as converting acceleration to velocity and converting angular rate to turning angle. Note that We also used the encoder velocity to initialize V0 which is used to calculate the imu velocity.
+Please download the LSM9DS1.py along with the python code for specific sensor, and run the sensor's code in python module.
+
+In our actual car system, we ended up only sampling for acceleration in y axis, yaw rate, and temperature. Using the raw data, we did some simple calculation such as converting acceleration to velocity and converting angular rate to turning angle. Note that we also used the encoder velocity to initialize V0 which is used to calculate the imu velocity. [IMU.py](https://github.com/hgonzale/PiCar/blob/master/PiCar%20Program/IMU.py)
 
 
 ### Code modified and tested by:
