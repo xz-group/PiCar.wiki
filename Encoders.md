@@ -25,12 +25,19 @@ In the sample() method, the encoders test for:
 - position (m)
 - velocity (m/s)
 
-###Testing in main_sensors.py or main_all.py
-The encoders are connected to these GPIO pins and instantiated as objects: 
+###Testing programs
+1. main_sensors.py - samples the encoders and IMU at a specified frequency and aggregates the data (see the Client Data Scheduler for more information)
+2. main_all.py - samples encoders, IMU, and Motive Camera Data at a specified frequency, aggregates data, and pushes to basic web server (see the Client Data Scheduler for more information)
+
+###How to test:
+1. Connect the encoders to these GPIO pins: 
 - Right encoder pins: 19, 26
 - Left encoder pins: 6, 13
+2. Run main_sensors.py or main_all.py
+3. View data in encR-simul-results.txt or encL-simul-results.txt for right and left encoder data. 
+4. If testing with main_all.py, view data refreshing on localhost. 
 
-They are sampled at a specified frequency.
 
+##Credits
 Code written and tested by: 
 Reese Frerichs and Kristen Koyanagi
