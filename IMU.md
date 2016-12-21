@@ -28,6 +28,6 @@ Please download the LSM9DS1.py along with the python code for specific sensor, a
 
 In our actual car system, we ended up only sampling for acceleration in y axis, yaw rate, and temperature. Using the raw data, we did some simple calculation such as converting acceleration to velocity and converting angular rate to turning angle. Note that we also used the encoder velocity to initialize V0 which is used to calculate the imu velocity. [IMU.py](https://github.com/hgonzale/PiCar/blob/master/PiCar%20Program/IMU.py)
 
-
+##Credits
 ### Code modified and tested by:
 Kristen Koyanagi and Meizhi Wang
