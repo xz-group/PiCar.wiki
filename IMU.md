@@ -21,9 +21,9 @@ The IMU object that we created can measure:
 - temperature (Celsius)
 
 It imports a file that houses all of the data registers from the chip, called LSM9DS1.py. 
+We included separate python codes to read accelerometer, gyroscope, magnetometer, and thermometer, and users may change the sensor's modes as needed. For more information, please check [imu modes](https://github.com/hgonzale/PiCar/blob/master/docs/imu/imu%20modes) and [imu datasheet](https://github.com/hgonzale/PiCar/blob/master/docs/datasheets/LSM9DS1_Datasheet.pdf).
 
-In our actual car system, we ended up only sampling for [**Maggie can you add more stuff here**]
-
+In our actual car system, we ended up only sampling for acceleration in y axis, yaw rate, and temperature. Using the raw data, we did some simple calculation such as converting acceleration to velocity and converting angular rate to turning angle. Note that We also used the encoder velocity to initialize V0 which is used to calculate the imu velocity.
 
 
 ### Code modified and tested by:
