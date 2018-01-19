@@ -21,7 +21,7 @@ There are six parts that need that need to be 3D printed: the chassis, bottom mo
 
 ### Chassis Print Settings:
 The chassis should be printed flat as seen in the photo below. Ensure that the **“Support Everywhere”** setting is selected.
-![Alt text](/hw/chassis/print_screenshots/ChassisPrintScreenshot.png?raw=true "Onshape new model")
+![Chassis Print Screenshot](https://raw.githubusercontent.com/xz-group/PiCar/master/hw/chassis/print_screenshots/BottomMotorHolderPrintScreenshot.png)
 
 ### Top Motor Holder Print Settings:
 The top motor holder should be printed with the inner circle facing upwards as seen in the image below. Ensure that the **“Brim”** setting is selected.
