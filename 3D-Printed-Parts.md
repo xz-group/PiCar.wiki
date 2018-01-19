@@ -25,7 +25,7 @@ The chassis should be printed flat as seen in the photo below. Ensure that the *
 
 ### Top Motor Holder Print Settings:
 The top motor holder should be printed with the inner circle facing upwards as seen in the image below. Ensure that the **“Brim”** setting is selected.
-![Top Motor Holder Print Screenshot](https://github.com/xz-group/PiCar/hw/chassis/print_screenshots/TopMotorHolderPrintScreenshot.png)
+![Top Motor Holder Print Screenshot](/hw/chassis/print_screenshots/TopMotorHolderPrintScreenshot.png)
 
 ### Bottom Motor Holder Print Settings:
 The bottom motor holder should be printed with the inner circle facing upwards as seen in the image below. Ensure that the **“Brim”** setting is selected.
