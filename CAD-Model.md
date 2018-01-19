@@ -5,20 +5,20 @@ The following lists the step to access and edit the CAD files hosted on Onshape.
 to access the Pi Car Assembly.
 
 New model:
-![Alt text](/docs/CAD/onshape_model.png?raw=true "Onshape new model")
+![Onshape new model](https://raw.githubusercontent.com/xz-group/PiCar/master/docs/CAD/onshape_model.png)
 
 Old model:
-![Alt text](/docs/CAD/onshape_assembly.png?raw=true "Onshape CAD Layout")
+![Onshape CAD Layout](https://raw.githubusercontent.com/xz-group/PiCar/master/docs/CAD/onshape_assembly.png)
 
 4. Opening the link will take you to the Pi Car Assembly file as seen in the above image. If you are using the credentials provided, you will have 'edit' access to this assembly and all the part files. If you are using a new user account, you can create a copy of the assembly and edit it that way.
 
 5. To learn Onshape, go to https://www.onshape.com/learn/learn-cad.
 
-![Alt text](/docs/CAD/onshape_assembly_basics.png?raw=true "Onshape Assembly Basics")
+![Onshape Assembly Basics](https://raw.githubusercontent.com/xz-group/PiCar/master/docs/CAD/onshape_assembly_basics.png)
 6. The above image shows how to access each part, assembly, sub-assembly or drawing.
 
-![Alt text](/docs/CAD/onshape_update_drawing.png?raw=true "Onshape Drawing Sync")
+![Onshape Drawing Sync](https://raw.githubusercontent.com/xz-group/PiCar/master/docs/CAD/onshape_update_drawing.png)
 7. The best way to check the dimensions (distance or angle between parts) is to go to the respective part or assembly's drawing. Before checking the dimensions, make sure you sync the drawing with its corresponsding assembly or part by clicking on the update button as seen in the above image.
 
-![Alt text](/docs/CAD/onshape_drawing_dimensions.png?raw=true "Onshape Drawing Basics")
+![Onshape Drawing Basics](https://raw.githubusercontent.com/xz-group/PiCar/master/docs/CAD/onshape_drawing_dimensions.png)
 To check a particular dimension, use the point-to-point, point-to-line, line-to-line, angle, etc. dimension tool, and click on a pair of points/lines, like shown in the above image.
