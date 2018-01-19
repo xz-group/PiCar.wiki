@@ -33,7 +33,7 @@ The bottom motor holder should be printed with the inner circle facing upwards a
 
 ### Encoder Holder Print Settings:
 The encoder holder should be printed with the inner circle facing upwards as seen in the image below. Ensure that the **“Brim”** setting is selected.
-![Encoder Holder Print Screenshot](https://github.com/xz-group/PiCar/hw/chassis/print_screenshots/EncoderHolderPrintScreenshot.png)
+![Encoder Holder Print Screenshot](PiCar/hw/chassis/print_screenshots/EncoderHolderPrintScreenshot.png)
 
 ### Camera Post Print Settings:
 The camera post should be printed in the same orientation that it will be used on the car. Ensure that the **“Support Everywhere”** setting is selected.
