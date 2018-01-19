@@ -21,24 +21,24 @@ There are six parts that need that need to be 3D printed: the chassis, bottom mo
 
 ### Chassis Print Settings:
 The chassis should be printed flat as seen in the photo below. Ensure that the **“Support Everywhere”** setting is selected.
-![Chassis Print Screenshot](https://github.com/hgonzale/PiCar/blob/master/CAD_files/print_screenshots/ChassisPrintScreenshot.png)
+![Chassis Print Screenshot](https://github.com/xz-group/PiCar/blob/master/CAD_files/print_screenshots/ChassisPrintScreenshot.png)
 
 ### Top Motor Holder Print Settings:
 The top motor holder should be printed with the inner circle facing upwards as seen in the image below. Ensure that the **“Brim”** setting is selected.
-![Top Motor Holder Print Screenshot](https://github.com/hgonzale/PiCar/blob/master/CAD_files/print_screenshots/TopMotorHolderPrintScreenshot.png)
+![Top Motor Holder Print Screenshot](https://github.com/xz-group/PiCar/blob/master/CAD_files/print_screenshots/TopMotorHolderPrintScreenshot.png)
 
 ### Bottom Motor Holder Print Settings:
 The bottom motor holder should be printed with the inner circle facing upwards as seen in the image below. Ensure that the **“Brim”** setting is selected.
-![Bottom Motor Holder Print Screenshot](https://github.com/hgonzale/PiCar/blob/master/CAD_files/print_screenshots/BottomMotorHolderPrintScreenshot.png)
+![Bottom Motor Holder Print Screenshot](https://github.com/xz-group/PiCar/blob/master/CAD_files/print_screenshots/BottomMotorHolderPrintScreenshot.png)
 
 ### Encoder Holder Print Settings:
 The encoder holder should be printed with the inner circle facing upwards as seen in the image below. Ensure that the **“Brim”** setting is selected.
-![Encoder Holder Print Screenshot](https://github.com/hgonzale/PiCar/blob/master/CAD_files/print_screenshots/EncoderHolderPrintScreenshot.png)
+![Encoder Holder Print Screenshot](https://github.com/xz-group/PiCar/blob/master/CAD_files/print_screenshots/EncoderHolderPrintScreenshot.png)
 
 ### Camera Post Print Settings:
 The camera post should be printed in the same orientation that it will be used on the car. Ensure that the **“Support Everywhere”** setting is selected.
-![Camera Post Print Screenshot](https://github.com/hgonzale/PiCar/blob/master/CAD_files/print_screenshots/CameraPostPrintScreenshot.png)
+![Camera Post Print Screenshot](https://github.com/xz-group/PiCar/blob/master/CAD_files/print_screenshots/CameraPostPrintScreenshot.png)
 
 ### Second-Level Plate Print Settings:
 The plate should be printed with a 180 degree flip from how it will be used in the car. This is done so to avoid building unnecessary supports. See image below. Ensure that the **“Support Everywhere”** setting is selected.
-![Second-Level Plate Print Screenshot](https://github.com/hgonzale/PiCar/blob/master/CAD_files/print_screenshots/SecondLevelPrintScreenshot.png)
+![Second-Level Plate Print Screenshot](https://github.com/xz-group/PiCar/blob/master/CAD_files/print_screenshots/SecondLevelPrintScreenshot.png)
