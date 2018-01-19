@@ -42,3 +42,6 @@ The camera post should be printed in the same orientation that it will be used o
 ### Second-Level Plate Print Settings:
 The plate should be printed with a 180 degree flip from how it will be used in the car. This is done so to avoid building unnecessary supports. See image below. Ensure that the **“Support Everywhere”** setting is selected.
 ![Second-Level Plate Print Screenshot](https://raw.githubusercontent.com/xz-group/PiCar/master/hw/chassis/print_screenshots/SecondLevelPrintScreenshot.png)
+
+Once all the parts have been printed, the information on the following Instructable will help you assemble the base of the car:
+http://www.instructables.com/id/PiCar-an-Autonomous-Car-Platform/
